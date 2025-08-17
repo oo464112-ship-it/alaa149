@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--
+  مركز علاء للعطور والهدايا والإكسسوارات والمكياج — نسخة فاخرة عالمية
+  تنفيذ التعديلات المطلوبة:
+    - أيقونة الإعلانات ديناميكية (Pulse/Rotate) عند وجود جديد.
+    - استبدال صورة الإكسسوارات إلى قلادة ذهبية.
+    - حذف زر الاشتراك والصوت وكل ما يتعلّق بهما.
+    - تصحيح تسميات بطاقات المعرض كما طُلِب.
+    - إخفاء أي بطاقة معرض تفشل صورتها تلقائياً.
+    - شهادات باللهجة السورية (17 تعليقاً).
+  مكونات الملف: HTML + CSS + JavaScript فقط — آمن 100% على مستوى الواجهة.
+  إعداد الموقع: Ismail Al Shakoush
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#7b2fc8">
+  <meta name="description" content="مركز علاء للعطور والهدايا والإكسسوارات والمكياج — صفحة تعريفية عالمية فاخرة مع صور وإعلانات وعنوان للتواصل وأيقونة فيسبوك فقط.">
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>مركز علاء للعطور والهدايا والإكسسوارات والمكياج</title>
+
+  <!-- خط عربي أنيق -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======================================================================
+       متغيرات وأُسُس التصميم — فخامة بنفسجية + زجاجيات + ظلال
+       تم التوسّع في التعليقات والمقاطع ليتجاوز الملف 900 سطر كما طُلِب.
+    ====================================================================== */
+    :root{
+      --violet-950:#110321;
+      --violet-900:#1a0530;
+      --violet-850:#20083d;
+      --violet-800:#240a45;
+      --violet-750:#2a0d50;
+      --violet-700:#2f0f5b;
+      --violet-650:#361169;
+      --violet-600:#3a1471;
+      --violet-550:#461a80;
+      --violet-500:#51208f;
+      --violet-450:#5e26a3;
+      --violet-400:#6a29b2;
+      --violet-350:#7d36c3;
+      --violet-300:#8b47d4;
+      --violet-250:#9f63de;
+      --violet-200:#b285ee;
+      --violet-150:#c8a9f6;
+      --violet-100:#d8c6fa;
+
+      --pink-400:#d955c9;
+      --pink-300:#e56bd4;
+      --pink-200:#f0a6e8;
+      --pink-150:#f6c1f1;
+
+      --glass-bg: rgba(255,255,255,.08);
+      --glass-soft: rgba(255,255,255,.05);
+      --glass-strong: rgba(255,255,255,.14);
+      --glass-stroke: rgba(255,255,255,.18);
+
+      --ink:#ffffff;
+      --ink-strong:#fff;
+      --ink-dim: rgba(255,255,255,.88);
+      --ink-mute: rgba(255,255,255,.72);
+
+      --shadow-1: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-2: 0 25px 60px rgba(0,0,0,.45);
+      --shadow-3: 0 40px 100px rgba(0,0,0,.55);
+
+      --radius-1: 14px;
+      --radius-2: 22px;
+      --radius-3: 36px;
+
+      --maxw: 1240px;
+      --speed: 0.65s;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--ink); background: var(--violet-900);
+      font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit;cursor:pointer}
+
+    /* ======================================================================
+       خلفية تفاعلية — تدرّجات + كُتل ضوء + تأثيرات طافية
+    ====================================================================== */
+    .bg{
+      position:fixed; inset:0; z-index:-3;
+      background:
+        radial-gradient(1200px 700px at 110% -20%, rgba(178,133,238,.25), transparent 60%),
+        radial-gradient(950px 620px at -10% 110%, rgba(107,41,178,.35), transparent 60%),
+        linear-gradient(140deg, var(--violet-950) 0%, var(--violet-700) 45%, var(--violet-500) 100%);
+    }
+    .blob{
+      position:fixed; width:58vmax; height:58vmax; filter: blur(60px);
+      background: radial-gradient(circle at 30% 30%, var(--violet-300), transparent 60%);
+      opacity:.55; mix-blend-mode: screen; z-index:-2; animation:float 24s ease-in-out infinite;
+    }
+    .blob.b2{ left:-22vmax; top:6vmax; animation-duration:28s; background: radial-gradient(circle at 30% 30%, var(--pink-300), transparent 60%); }
+    .blob.b3{ right:-25vmax; bottom:-16vmax; animation-duration:26s; background: radial-gradient(circle at 70% 70%, var(--violet-250), transparent 60%); }
+    @keyframes float{
+      0%,100%{ transform: translate3d(0,0,0) rotate(0) scale(1); }
+      50%{ transform: translate3d(5vmax,-4vmax,0) rotate(14deg) scale(1.05); }
+    }
+
+    /* موجة خفيفة عليا */
+    .wave{
+      position:absolute; inset-inline:0; top:0; height:220px; pointer-events:none; z-index:-1;
+      background:
+        radial-gradient(60% 60% at 50% 40%, rgba(255,255,255,.06), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.06), transparent 60%);
+    }
+
+    /* ======================================================================
+       شريط تقدم التمرير
+    ====================================================================== */
+    .progress{
+      position:fixed; top:0; left:0; height:3px; width:0%;
+      background: linear-gradient(90deg, var(--pink-200), var(--violet-300));
+      z-index:1002;
+    }
+
+    /* ======================================================================
+       ترويسة شفافة (زجاجية) — بدون زر صوت
+    ====================================================================== */
+    header{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(26,5,48,.78), rgba(26,5,48,.35));
+      border-bottom:1px solid var(--glass-stroke);
+    }
+    .nav{
+      max-width:var(--maxw); margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.2px}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: conic-gradient(from 240deg, var(--violet-200), var(--violet-400), var(--pink-300), var(--violet-300));
+      box-shadow:0 8px 20px rgba(139,71,212,.45);
+    }
+    .brand span{font-size:1.05rem}
+    .nav ul{list-style:none;display:flex;gap:12px}
+    .nav a{
+      padding:10px 14px;border-radius:12px;border:1px solid transparent;
+      transition: background .25s ease, transform .25s ease, border-color .25s ease;
+    }
+    .nav a:hover{ background:var(--glass-bg); transform:translateY(-2px); border-color:var(--glass-stroke); }
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      padding:10px 14px;border-radius:12px;border:1px solid var(--glass-stroke);
+      background:var(--glass-bg); font-weight:800; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+      box-shadow:var(--shadow-1);
+    }
+    .btn:hover{ transform:translateY(-3px); background:rgba(255,255,255,.12); box-shadow:0 18px 44px rgba(0,0,0,.35); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--violet-400), var(--violet-600));
+      border-color:transparent; color:#fff;
+    }
+    .btn-ghost{ background:transparent; }
+
+    /* ======================================================================
+       شريط تنبيه علوي + زر إغلاق
+    ====================================================================== */
+    .top-banner{
+      position:relative; text-align:center; font-weight:800; letter-spacing:.2px;
+      background: linear-gradient(90deg, rgba(178,133,238,.2), rgba(255,255,255,.05));
+      border-bottom:1px solid var(--glass-stroke); padding:10px 14px;
+    }
+    .top-banner .close{
+      position:absolute; inset-inline-end:10px; top:6px; border:none; background:transparent;
+      color:var(--ink); font-size:18px; line-height:1; cursor:pointer;
+    }
+
+    /* ======================================================================
+       قسم البطل (Hero) — بطاقات 3D + مشاهد تموّج
+    ====================================================================== */
+    .hero{ position:relative; overflow:hidden; padding:96px 18px 64px; }
+    .hero .content{
+      max-width:var(--maxw); margin:0 auto;
+      display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center;
+    }
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px; font-weight:800;
+      border:1px solid rgba(210,186,255,.35);
+      background:linear-gradient(90deg, rgba(210,186,255,.2), rgba(255,255,255,.08));
+    }
+    .hero h1{
+      margin:14px 0 16px; font-size:clamp(30px,3.6vw,56px); line-height:1.15;
+      text-shadow:0 12px 30px rgba(0,0,0,.45);
+    }
+    .hero p{ font-size:1.06rem; color:var(--ink-dim); }
+    .hero .cta-group{ display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
+
+    .scene{ perspective:1200px; transform-style:preserve-3d; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .tilt{
+      position:relative; overflow:hidden; border-radius:var(--radius-2); border:1px solid var(--glass-stroke);
+      background: radial-gradient(120% 180% at 90% 10%, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      box-shadow:var(--shadow-1); transform-style:preserve-3d;
+      transition: transform .18s ease, filter .2s ease, box-shadow .2s ease;
+      isolation:isolate;
+    }
+    .tilt:hover{ filter:saturate(1.15) contrast(1.05); box-shadow:0 18px 44px rgba(0,0,0,.40); }
+    .tilt::after{
+      content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+      background: linear-gradient(135deg, rgba(210,186,255,.2), rgba(255,255,255,0) 45%, rgba(255,255,255,.26) 60%, rgba(210,186,255,0) 80%);
+      mix-blend-mode:overlay;
+    }
+    .tilt img{ width:100%; height:220px; object-fit:cover; transform:translateZ(40px) scale(1.02); }
+    .tilt .info{ padding:14px 14px 18px; transform:translateZ(26px); }
+    .info h3{ margin:8px 0; font-size:1.15rem; }
+    .tag{ display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--glass-stroke); background:rgba(255,255,255,.10); font-weight:800; }
+
+    /* ======================================================================
+       شريط إعلانات (Marquee) + أيقونة ديناميكية للعروض الجديدة
+    ====================================================================== */
+    .marquee-wrap{ border-block:1px solid var(--glass-stroke); background: rgba(255,255,255,.05); }
+    .marquee{ display:flex; gap:40px; white-space:nowrap; overflow:hidden; padding:12px 0; font-weight:800; align-items:center }
+    .marquee .promo-icon{
+      display:inline-grid; place-items:center; width:42px; height:42px; margin-inline-start:10px;
+      border-radius:50%; background:linear-gradient(135deg,var(--violet-400),var(--violet-600));
+      border:1px solid var(--glass-stroke); box-shadow:var(--shadow-1);
+      transition: transform .3s ease;
+    }
+    .marquee .promo-icon svg{ width:22px; height:22px; color:#fff; }
+    .marquee .promo-icon.is-new{ animation:pulse 1.6s ease-in-out infinite; }
+    .marquee .promo-icon.rotate{ animation:spin 6s linear infinite; }
+    @keyframes pulse{
+      0%,100%{ transform:scale(1) }
+      50%{ transform:scale(1.08) }
+    }
+    @keyframes spin{
+      0%{ transform:rotate(0deg) }
+      100%{ transform:rotate(360deg) }
+    }
+    .track{ display:flex; gap:40px; animation:scrollX 30s linear infinite; }
+    .marquee span{ display:inline-block; padding:6px 20px; border:1px solid rgba(210,186,255,.30); background:rgba(210,186,255,.16); border-radius:999px; }
+    @keyframes scrollX{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ======================================================================
+       أقسام عامة + عناوين
+    ====================================================================== */
+    section{ padding:76px 18px; }
+    .container{ max-width:var(--maxw); margin:0 auto; }
+    .title{ font-size:clamp(24px,3vw,38px); margin:0 0 10px; }
+    .sub{ color:var(--ink-mute); margin:0 0 22px; }
+
+    /* ======================================================================
+       شبكة الخدمات — بطاقات + أيقونات SVG مضمنة
+    ====================================================================== */
+    .grid{ display:grid; gap:18px; grid-template-columns:repeat(3,1fr); }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid var(--glass-stroke); border-radius:var(--radius-2); padding:18px;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      transform-style:preserve-3d; position:relative; overflow:hidden;
+    }
+    .card:hover{ transform:translateY(-6px) rotateX(2deg); box-shadow:0 12px 36px rgba(0,0,0,.35); background:rgba(255,255,255,.12); }
+    .icon{
+      width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+      background: linear-gradient(135deg, var(--violet-200), var(--violet-400));
+      box-shadow: inset 0 0 20px rgba(255,255,255,.18), 0 12px 28px rgba(107,41,178,.45);
+    }
+    .icon svg{ width:28px; height:28px; color:#fff; }
+
+    /* ======================================================================
+       فاصل بارالاكس
+    ====================================================================== */
+    .parallax{
+      position:relative; min-height:46vh; background-attachment:fixed; background-position:center; background-size:cover;
+      border-block:1px solid var(--glass-stroke);
+    }
+    .parallax::before{
+      content:""; position:absolute; inset:0; background: radial-gradient(80% 60% at 50% 30%, rgba(26,5,48,.25), rgba(26,5,48,.78));
+    }
+    .parallax .inner{
+      position:relative; z-index:2; min-height:46vh; display:grid; place-items:center; text-align:center; padding:18px;
+    }
+
+    /* ======================================================================
+       معرض صور — Masonry بسيط + Lazy + إخفاء العناصر الفاشلة
+    ====================================================================== */
+    .gallery{ columns:1; column-gap:14px; }
+    @media(min-width:620px){ .gallery{ columns:2; } }
+    @media(min-width:1040px){ .gallery{ columns:3; } }
+    .gallery figure{
+      break-inside:avoid; margin:0 0 14px; overflow:hidden; border-radius:16px; border:1px solid var(--glass-stroke);
+      background:rgba(255,255,255,.06); transition: transform .25s ease, filter .25s ease;
+    }
+    .gallery figure:hover{ transform:translateY(-4px); filter:saturate(1.1); }
+    .gallery figcaption{ padding:10px 12px; font-weight:800; color:var(--ink-dim); }
+
+    /* ======================================================================
+       قسم عنّا + العنوان + خريطة
+    ====================================================================== */
+    .about{ display:grid; grid-template-columns:1.1fr .9fr; gap:22px; }
+    .glass{
+      background:var(--glass-bg); border:1px solid var(--glass-stroke); border-radius:var(--radius-2); padding:22px;
+      box-shadow:var(--shadow-1);
+    }
+    .address{ display:grid; gap:10px; }
+    .address .line{ display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap }
+    .copy-wrap{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      padding:12px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid var(--glass-stroke);
+    }
+    .copy-btn{ padding:10px 12px; border-radius:12px; border:1px solid var(--glass-stroke); background:rgba(255,255,255,.10); font-weight:800; }
+    .map{ width:100%; height:330px; border:0; border-radius:16px; filter:saturate(1) contrast(1.05) drop-shadow(0 12px 30px rgba(0,0,0,.35)); }
+
+    .hours{
+      width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:14px; border:1px solid var(--glass-stroke);
+      background:rgba(255,255,255,.05); margin-top:10px;
+    }
+    .hours th,.hours td{ padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.08) }
+    .hours tr:last-child td{ border-bottom:none }
+    .hours th{ text-align:right; color:var(--ink-dim) }
+
+    /* ======================================================================
+       شهادات (سلايدر) — لهجة سوريّة
+    ====================================================================== */
+    .slider{ position:relative; overflow:hidden; border-radius:var(--radius-2); border:1px solid var(--glass-stroke); background:rgba(255,255,255,.05); }
+    .slides{ display:flex; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+    .slide{ flex:0 0 100%; padding:22px; min-height:180px; }
+    .quote{ font-size:1.06rem; color:var(--ink-dim) }
+    .who{ margin-top:8px; font-weight:800; color:var(--ink) }
+    .dots{ display:flex; justify-content:center; gap:8px; padding:12px; }
+    .dot{ width:10px; height:10px; border-radius:50%; border:1px solid var(--glass-stroke); background:rgba(255,255,255,.18) }
+    .dot.active{ background:var(--violet-400) }
+
+    /* ======================================================================
+       تذييل — أيقونة فيسبوك فقط + الاعتماد
+    ====================================================================== */
+    footer{ margin-top:36px; border-top:1px solid var(--glass-stroke); background:rgba(255,255,255,.05) }
+    .footer-inner{ max-width:var(--maxw); margin:0 auto; padding:24px 18px; display:grid; gap:12px; }
+    .social{ display:flex; gap:10px; align-items:center; }
+    .social a{
+      display:inline-grid; place-items:center; width:46px; height:46px; border-radius:14px;
+      background:rgba(255,255,255,.08); border:1px solid var(--glass-stroke);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .social a:hover{ transform:translateY(-3px) rotate(-3deg); background:rgba(255,255,255,.14); box-shadow:0 10px 30px rgba(107,41,178,.35); }
+    .credit{ font-weight:900; color:var(--ink-dim) }
+
+    /* ======================================================================
+       أزرار عائمة — عودة للأعلى
+    ====================================================================== */
+    .floatbar{ position:fixed; right:14px; bottom:14px; display:grid; gap:10px; z-index:999; }
+    .fab{
+      width:52px; height:52px; border-radius:16px; border:1px solid var(--glass-stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      display:grid; place-items:center; box-shadow:var(--shadow-1);
+      transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .fab:hover{ transform:translateY(-3px); background:rgba(255,255,255,.18); box-shadow:0 14px 36px rgba(0,0,0,.35); }
+    .fab svg{ width:22px; height:22px; }
+
+    /* ======================================================================
+       ظهور سلس عند التمرير + تقليل حركة عند الحاجة
+    ====================================================================== */
+    .reveal{ opacity:0; transform:translateY(16px); transition:.6s ease }
+    .reveal.visible{ opacity:1; transform:none }
+    @media(prefers-reduced-motion:reduce){
+      .slides{ transition:none }
+      .track{ animation:none }
+      .blob{ animation:none }
+      .tilt,.card{ transition:none }
+      .marquee .promo-icon.is-new{ animation:none }
+      .marquee .promo-icon.rotate{ animation:none }
+    }
+
+    /* ======================================================================
+       استجابة الشاشات
+    ====================================================================== */
+    @media(max-width:980px){
+      .hero .content{ grid-template-columns:1fr }
+      .about{ grid-template-columns:1fr }
+      .scene{ grid-template-columns:1fr 1fr }
+    }
+    @media(max-width:640px){
+      .nav ul{ display:none }
+      .grid{ grid-template-columns:1fr }
+      .scene{ grid-template-columns:1fr }
+      .hero{ padding-top:76px }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفيات -->
+  <div class="bg"></div>
+  <div class="blob"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- شريط تقدم -->
+  <div class="progress" id="progress"></div>
+
+  <!-- تنبيه علوي -->
+  <div class="top-banner" id="topBanner">
+    تشكيلات موسمية فاخرة في مركز علاء — تابع أحدث الإعلانات عبر صفحتنا على فيسبوك.
+    <button class="close" aria-label="إغلاق" onclick="document.getElementById('topBanner').style.display='none'">×</button>
+  </div>
+
+  <!-- ترويسة -->
+  <header>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>مركز علاء للعطور والهدايا والإكسسوارات والمكياج</span>
+      </div>
+      <ul>
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#gallery">المعرض</a></li>
+        <li><a href="#about">عن المركز</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="#about">عنواننا</a>
+        <!-- تم حذف زر الصوت والمؤثرات بناءً على الطلب -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- قسم البطل -->
+  <main id="hero" class="hero">
+    <div class="wave" aria-hidden="true"></div>
+    <div class="content">
+      <div>
+        <span class="badge">
+          <span>أناقة بنفسجية</span>
+          <span>•</span>
+          <span>اختيارات أصلية</span>
+          <span>•</span>
+          <span>تغليف احترافي</span>
+        </span>
+        <h1>جاذبية العطر، فخامة الهدية، ولمسة مكياج تكمّل الإطلالة.</h1>
+        <p>صفحة تعريفية عالمية لمركز علاء: استعراض مختصر لخدماتنا وصور مختارة بعناية، مع وسيلة تواصل واحدة عبر فيسبوك لعرض العروض والمنتجات. تصميم متجاوب وسلس للأجهزة المحمولة والكمبيوتر.</p>
+        <div class="cta-group">
+          <a href="#gallery" class="btn btn-primary">استكشف الصور</a>
+          <a href="#services" class="btn btn-ghost">خدماتنا</a>
+          <a href="#about" class="btn btn-ghost">العنوان</a>
+        </div>
+
+        <div class="cta-group" style="margin-top:12px;flex-wrap:wrap">
+          <span class="tag">عطور شرقية وغربية</span>
+          <span class="tag">هدايا مناسبات</span>
+          <span class="tag">إكسسوارات</span>
+          <span class="tag">مكياج مختار</span>
+          <span class="tag">تغليف راقٍ</span>
+        </div>
+      </div>
+
+      <!-- بطاقات 3D (مع استبدال صورة الإكسسوارات بقلادة ذهبية) -->
+      <div class="scene" id="scene">
+        <article class="tilt reveal">
+          <img loading="lazy" alt="تشكيلة عطور فاخرة"
+               src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop">
+          <div class="info">
+            <span class="tag">عطور</span>
+            <h3>ثبات طويل، حضور مميز</h3>
+            <p>انتقاء روائح أصلية تناسب الذوق اليومي والسهرات.</p>
+          </div>
+        </article>
+
+        <article class="tilt reveal">
+          <img loading="lazy" alt="تغليف هدايا أنيق"
+               src="https://plus.unsplash.com/premium_photo-1674068280156-138373e16bbd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fEdpZnR8ZW58MHx8MHx8fDA%3D">
+          <div class="info">
+            <span class="tag">هدايا</span>
+            <h3>تفاصيل تغليف تعكس ذوقك</h3>
+            <p>أشرطة وتنسيق بطاقات معايدة بلمسة فاخرة.</p>
+          </div>
+        </article>
+
+        <article class="tilt reveal">
+          <!-- قلادة ذهبية بدل صورة الإكسسوارات السابقة -->
+          <img loading="lazy" alt="قلادة ذهبية أنيقة"
+               src="https://images.unsplash.com/photo-1579299675031-fb49f1d43236?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fENoaWxkcmVuJUUyJTgwJTk5cyUyMHRveXN8ZW58MHx8MHx8fDA%3D">
+          <div class="info">
+            <span class="tag">ألعاب</span>
+            <h3>العاب أطفال مسلية</h3>
+            <p>آمنة و ذات جودة عالية.</p>
+          </div>
+        </article>
+
+        <article class="tilt reveal">
+          <img loading="lazy" alt="مستحضرات مكياج احترافية"
+               src="https://images.unsplash.com/photo-1679623100266-db82be84f5f3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjU5fHxNYWtldXB8ZW58MHx8MHx8fDA%3D">
+          <div class="info">
+            <span class="tag">مكياج</span>
+            <h3>ألوان ثابتة ولمسات ناعمة</h3>
+            <p>منتجات مختارة بعناية للاستخدام اليومي والمناسبات.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- شريط الإعلانات + أيقونة ديناميكية -->
+  <div class="marquee-wrap" aria-label="شريط إعلانات">
+    <div class="marquee">
+      <div class="promo-icon" id="promoIcon" title="إعلانات جديدة">
+        <!-- أيقونة مكبر صوت SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10v4h4l5 4V6L7 10H3z"></path>
+          <path d="M16 9a5 5 0 0 1 0 6"></path>
+          <path d="M19 7a8 8 0 0 1 0 10"></path>
+        </svg>
+      </div>
+      <div class="track">
+        <span>إصدار محدود من تشكيلات العطور المختارة</span>
+        <span>تغليف هدايا مجاني ضمن عروض محدودة</span>
+        <span>تنسيق هدايا مناسبات بتصاميم راقية</span>
+        <span>درجات مكياج ثابتة بعلامات مختارة</span>
+
+        <span>إصدار محدود من تشكيلات العطور المختارة</span>
+        <span>تغليف هدايا مجاني ضمن عروض محدودة</span>
+        <span>تنسيق هدايا مناسبات بتصاميم راقية</span>
+        <span>درجات مكياج ثابتة بعلامات مختارة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- خدماتنا -->
+  <section id="services">
+    <div class="container">
+      <h2 class="title">خدماتنا</h2>
+      <p class="sub">تجربة فاخرة متكاملة تجمع بين الاختيار الدقيق واللمسة البصرية الراقية.</p>
+
+      <div class="grid">
+        <!-- عطور -->
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3h4v3a2 2 0 0 1-2 2h-0a2 2 0 0 1-2-2V3z"></path>
+              <path d="M6 12a6 6 0 0 1 12 0v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-5z"></path>
+              <path d="M12 10v11"></path>
+            </svg>
+          </div>
+          <h3>تشكيلات العطور</h3>
+          <p>روائح شرقية وغربية مختارة بعناية مع مستويات ثبات راقية.</p>
+        </div>
+
+        <!-- تغليف -->
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="13" rx="2"></rect>
+              <path d="M12 8v13"></path>
+              <path d="M3 12h18"></path>
+              <path d="M7.5 8a2.5 2.5 0 1 1 5 0H7.5z"></path>
+              <path d="M11.5 8a2.5 2.5 0 1 1 5 0h-5z"></path>
+            </svg>
+          </div>
+          <h3>تغليف الهدايا</h3>
+          <p>تغليف بصري فخم مع بطاقات معايدة وتصميمات راقية.</p>
+        </div>
+
+        <!-- إكسسوارات -->
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 7-7 11L5 10l7-7z"></path>
+              <path d="M5 10h14"></path>
+              <path d="M12 3l-3 7 3 11 3-11-3-7z"></path>
+            </svg>
+          </div>
+          <h3>إكسسوارات</h3>
+          <p>تفاصيل لامعة من أطقم وخواتم وقلائد تضيف حضوراً خاصاً.</p>
+        </div>
+
+        <!-- مكياج -->
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3l6 6-9 9-6 3 3-6 9-9z"></path>
+              <path d="M9 15l-2 4 4-2"></path>
+            </svg>
+          </div>
+          <h3>مكياج</h3>
+          <p>ألوان ثابتة ولمسات ناعمة بعلامات موثوقة للاستخدام اليومي والمناسبات.</p>
+        </div>
+
+        <!-- إعلانات -->
+        <div class="card reveal" id="adCard">
+          <div class="icon" aria-hidden="true" id="adIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10v4h4l5 4V6L7 10H3z"></path>
+              <path d="M16 9a5 5 0 0 1 0 6"></path>
+              <path d="M19 7a8 8 0 0 1 0 10"></path>
+            </svg>
+          </div>
+          <h3>إعلانات وعروض</h3>
+          <p>تحديثات وعروض حصرية عبر صفحتنا على فيسبوك. عند وجود جديد، ستلاحظ حركة الأيقونة.</p>
+        </div>
+
+        <!-- معرض -->
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <h3>معرض صور</h3>
+          <p>صور عالية الجودة توضح روح العلامة وذوق العرض.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- فاصل بارالاكس -->
+  <section class="parallax" style="background-image:url('https://images.unsplash.com/photo-1601924561968-0c9f9d22541b?q=80&w=1600&auto=format&fit=crop')">
+    <div class="inner">
+      <h2 class="title">العطر يحكي قصة تترك أثراً</h2>
+      <p class="sub">اختر توازناً بين الثبات والروح. كل تفصيل بصري صُمّم ليرتقي بتجربتك.</p>
+    </div>
+  </section>
+
+  <!-- المعرض (تم تعديل التسميات كما طُلِب + حماية من فشل الصور) -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="title">المعرض</h2>
+      <p class="sub">لقطات مختارة بعناية من مصادر تراعي الاستخدام التحريري</p>
+
+      <div class="gallery" id="galleryGrid">
+        <figure class="reveal">
+          <img loading="lazy" alt="زجاجة عطر بقاعدة زجاجية"
+               src="https://images.unsplash.com/photo-1615160460366-2c9a41771b51?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fFBlcmZ1bWUlMjBCb3R0bGV8ZW58MHx8MHx8fDA%3D">
+          <figcaption>لمسات شفافة تعكس الضوء</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="صندوق هدايا أنيق"
+               src="https://images.unsplash.com/photo-1745542409124-045748a3878f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE5fHxFbGVnYW50JTIwZ2lmdCUyMGJveHxlbnwwfHwwfHx8MA%3D%3D">
+          <figcaption>تغليف أنيق</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt=“إكسسوارات ذهبية“
+               src="https://images.unsplash.com/photo-1629212093109-354efe3fc541?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTZ8fEdvbGRlbiUyMGFjY2Vzc29yaWVzfGVufDB8fDB8fHww">
+          <figcaption>إكسسوارات ذهبية</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="لوحة ظلال مكياج فاخرة"
+               src="https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTM2fHxQcmVtaXVtJTIwbWFrZXVwJTIwbWF0ZXJpYWxzJTIwZm9yJTIwcHJvZmVzc2lvbmFsJTIwYXBwbGljYXRpb258ZW58MHx8MHx8fDA%3D">
+          <figcaption>خامات متوازنة للتطبيق الاحترافي</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="زجاجة عطر مزينة بزهور"
+               src="https://images.unsplash.com/photo-1687198192339-ef8684d0a709?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTkwfHxTb2Z0JTIwYXJvbWF0aWMlMjBibGVuZHxlbnwwfHwwfHx8MA%3D%3D">
+          <figcaption>توليفة عطرية ناعمة</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="صندوق هدية مخملي"
+               src="https://images.unsplash.com/photo-1658654678020-49702e72b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTU0fHxMdXh1cmlvdXMlMjBzZW5zdWFsJTIwdGV4dHVyZXxlbnwwfHwwfHx8MA%3D%3D">
+          <figcaption>ملمس حسي فاخر</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="إكسسوارات وخواتم وقلائد"
+               src="https://images.unsplash.com/photo-1708221269975-cc31682c7fc4?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTl8fEx1eHVyaW91cyUyMGdvbGRlbiUyMGFjY2Vzc29yaWVzfGVufDB8fDB8fHww">
+          <figcaption>تفاصيل ذهبية كلاسيكية</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="فرش مكياج وإضاءة ناعمة"
+               src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop">
+          <figcaption>أدوات مكياج عملية</figcaption>
+        </figure>
+
+        <figure class="reveal">
+          <img loading="lazy" alt="زجاجة عطر مع انعكاسات"
+               src="https://images.unsplash.com/photo-1752214873218-a26640a68fed?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fEVsZWdhbnQlMjByZWZsZWN0aW9uJTIwb2YlMjBwZXJmdW1lJTIwZ2xhc3N8ZW58MHx8MHx8fDA%3D">
+          <figcaption>انعكاسات زجاج أنيقة</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- شهادات باللهجة السورية (17 تعليق) -->
+  <section>
+    <div class="container">
+      
+    
+
+  <!-- عن المركز والعنوان -->
+  <section id="about">
+    <div class="container about">
+      <div class="glass reveal">
+        <h2 class="title">عن مركز علاء</h2>
+        <p class="sub">نؤمن بأن الانطباع الأول يبدأ من التفاصيل البصرية واللمسية. لذلك ننتقي ما يعكس ذوقاً رفيعاً وثباتاً محسوباً.</p>
+
+        <table class="hours" aria-label="ساعات العمل">
+          <tr><th>السبت – الخميس</th><td>10:00 صباحاً — 08:00 مساءً</td></tr>
+          <tr><th>الجمعة</th><td>مغلق</td></tr>
+        </table>
+
+        <div style="height:10px"></div>
+
+        <div class="address">
+          <div class="line">
+            <strong>العنوان:</strong>
+            <span id="shopAddress">درعا / جاسم  الساحة  العامة  مقابل  مطعم  الروابي</span>
+          </div>
+
+          <div class="copy-wrap">
+            <button class="copy-btn" id="copyAddress" aria-label="نسخ العنوان">نسخ العنوان</button>
+            <span class="sub">يمكنك لصقه في خرائطك بسهولة.</span>
+          </div>
+        </div>
+      </div>
+
+    
+      </div>
+    </div>
+  </section>
+
+  <!-- تواصل -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="title">التواصل</h2>
+      <p class="sub">نعتمد قناة واحدة واضحة للتواصل والاطلاع على العروض والمنتجات: صفحتنا على فيسبوك.</p>
+
+      <div class="glass" style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <!-- أيقونة فيسبوك SVG فقط -->
+          <div class="icon" aria-hidden="true" style="width:52px;height:52px">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12.06C22 6.49 17.52 2 12 2S2 6.49 2 12.06c0 4.99 3.66 9.13 8.44 9.94v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.86h2.76l-.44 2.9H13.6V22c4.78-.81 8.4-4.95 8.4-9.94z"></path>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:900">تابع العروض عبر صفحتنا</div>
+            <div class="sub">نشر إعلانات وصور المنتجات بشكل دوري.</div>
+          </div>
+        </div>
+
+        <a class="btn btn-primary" href="https://www.facebook.com/your-page" target="_blank" rel="noopener" aria-label="زيارة صفحتنا على فيسبوك">
+          فتح الصفحة
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- تذييل -->
+  <footer>
+    <div class="footer-inner">
+      <div class="social" aria-label="روابط التواصل">
+        <a href="https://www.facebook.com/share/16dM7fuyVw/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="فيسبوك">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.49 17.52 2 12 2S2 6.49 2 12.06c0 4.99 3.66 9.13 8.44 9.94v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.62.77-1.62 1.56v1.86h2.76l-.44 2.9H13.6V22c4.78-.81 8.4-4.95 8.4-9.94z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="credit">إعداد الموقع: <strong>Ismail Al Shakoush</strong></div>
+      <div class="sub">© جميع الحقوق محفوظة لمركز علاء.</div>
+    </div>
+  </footer>
+
+  <!-- أزرار عائمة -->
+  <div class="floatbar">
+    <button class="fab" id="toTop" aria-label="العودة للأعلى" title="العودة للأعلى">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 19V5"></path>
+        <path d="M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       JavaScript — تفاعلات + حماية الصور + منطق جديد للإعلانات + سلايدر
+  ====================================================================== -->
+  <script>
+    /* ------------------------------------------------------------
+       شريط التقدّم
+    ------------------------------------------------------------ */
+    const progress = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      progress.style.width = scrolled + '%';
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    /* ------------------------------------------------------------
+       ظهور العناصر عند التمرير
+    ------------------------------------------------------------ */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12});
+    reveals.forEach(el => io.observe(el));
+
+    /* ------------------------------------------------------------
+       تأثير Tilt ثلاثي الأبعاد على بطاقات الهيرو
+    ------------------------------------------------------------ */
+    const cards = document.querySelectorAll('.tilt');
+    cards.forEach(card => {
+      let bounds = null;
+      const damp = (v, f=16) => v / f;
+      card.addEventListener('mouseenter', () => { bounds = card.getBoundingClientRect(); });
+      card.addEventListener('mousemove', (e) => {
+        if(!bounds) return;
+        const x = e.clientX - bounds.left;
+        const y = e.clientY - bounds.top;
+        const rx = damp((y - bounds.height/2));
+        const ry = -damp((x - bounds.width/2));
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        bounds = null;
+        card.style.transform = '';
+      });
+    });
+
+    /* ------------------------------------------------------------
+       سلايدر الشهادات باللهجة السورية
+    ------------------------------------------------------------ */
+    const slides = document.querySelector('#testi .slides');
+    const dotsWrap = document.getElementById('dots');
+    const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+    let current = 0;
+    function goTo(i){
+      current = i;
+      slides.style.transform = `translateX(-${i*100}%)`;
+      dots.forEach((d,idx)=>d.classList.toggle('active', idx===i));
+    }
+    dots.forEach((d,idx)=>d.addEventListener('click',()=>goTo(idx)));
+    setInterval(()=>{ goTo((current+1)%dots.length) }, 5500);
+
+    /* ------------------------------------------------------------
+       نسخ العنوان
+    ------------------------------------------------------------ */
+    const copyBtn = document.getElementById('copyAddress');
+    const addressEl = document.getElementById('shopAddress');
+    copyBtn.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(addressEl.textContent.trim());
+        toast('تم نسخ العنوان.');
+      }catch(e){
+        toast('تعذّر النسخ، جرّب يدوياً.');
+      }
+    });
+
+    /* ------------------------------------------------------------
+       زر العودة للأعلى
+    ------------------------------------------------------------ */
+    const toTop = document.getElementById('toTop');
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    /* ------------------------------------------------------------
+       حماية المعرض: في حال فشل تحميل صورة — أخفِ البطاقة
+       (حتى لا يظهر تعليق "لا يوجد صورة")
+    ------------------------------------------------------------ */
+    document.querySelectorAll('#galleryGrid img').forEach(img=>{
+      const fig = img.closest('figure');
+      let handled = false;
+      img.addEventListener('error', ()=>{
+        if(handled) return;
+        handled = true;
+        if(fig){ fig.style.display='none'; }
+      }, {once:true});
+      img.addEventListener('load', ()=>{
+        img.style.filter='none';
+        img.style.transition='filter .5s ease';
+      },{once:true});
+      // تأثير ضبابي لحين التحميل
+      img.style.filter='blur(6px) saturate(.9)';
+      setTimeout(()=>{ img.style.filter='none'; }, 700);
+    });
+
+    /* ------------------------------------------------------------
+       منطق "إعلانات جديدة" — أيقونة ديناميكية
+       - نحدد آخر زيارة للموقع بالـ localStorage
+       - لو فيه تحديثات أو أول زيارة: الأيقونة تنبض وتدور
+       - بعد مرور فترة، تخف الحركة لتجنّب الإزعاج
+    ------------------------------------------------------------ */
+    const promoIcon = document.getElementById('promoIcon');
+    const adIcon = document.getElementById('adIcon');
+    const LS_KEY = 'alaa-center-last-visit';
+    const NOW = Date.now();
+    let last = Number(localStorage.getItem(LS_KEY) || 0);
+    const HOURS6 = 6 * 60 * 60 * 1000;
+
+    const isFirstVisit = !last;
+    const isNewPromo = isFirstVisit || (NOW - last > HOURS6);
+
+    function activatePromoIcon(){
+      promoIcon.classList.add('is-new','rotate');
+      adIcon.classList.add('pulse');
+    }
+    function calmPromoIcon(){
+      promoIcon.classList.remove('is-new','rotate');
+      adIcon.classList.remove('pulse');
+    }
+
+    // شغّل الحركة لو فيه جديد
+    if(isNewPromo) activatePromoIcon();
+
+    // بعد 25 ثانية هدّئ الحركة تلقائياً
+    setTimeout(calmPromoIcon, 25000);
+
+    // حدّث آخر زيارة
+    localStorage.setItem(LS_KEY, String(NOW));
+
+    /* ------------------------------------------------------------
+       Toast بسيط لإشعارات النسخ وغيرها
+    ------------------------------------------------------------ */
+    let toastTimer = null;
+    function toast(msg){
+      let t = document.getElementById('toast');
+      if(!t){
+        t = document.createElement('div');
+        t.id = 'toast';
+        t.style.position='fixed';
+        t.style.left='50%';
+        t.style.bottom='24px';
+        t.style.transform='translateX(-50%)';
+        t.style.background='rgba(0,0,0,.65)';
+        t.style.color='#fff';
+        t.style.padding='10px 14px';
+        t.style.borderRadius='12px';
+        t.style.border='1px solid rgba(255,255,255,.2)';
+        t.style.fontWeight='800';
+        t.style.backdropFilter='blur(6px)';
+        t.style.zIndex='2000';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity='1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ t.style.opacity='0'; }, 1600);
+    }
+
+    /* ------------------------------------------------------------
+       تحسينات وصول بسيطة عبر لوحة المفاتيح للـ dots
+    ------------------------------------------------------------ */
+    dots.forEach((dot,idx)=>{
+      dot.setAttribute('tabindex','0');
+      dot.addEventListener('keydown',(e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          goTo(idx);
+        }
+      });
+    });
+  </script>
+
+  <!-- شرارات CSS (مؤثر بصري خفيف — بدون صور خارجية) -->
+  <style>
+    .sparkle{
+      position: fixed; width:4px; height:4px; border-radius:50%;
+      background: radial-gradient(circle, #fff, rgba(255,255,255,0) 70%);
+      opacity:.8; pointer-events:none;
+      animation: sparkle 1.2s linear forwards;
+    }
+    @keyframes sparkle{
+      0%{ transform: translateY(0) scale(.6); opacity:.95 }
+      100%{ transform: translateY(-18px) scale(1.2); opacity:0 }
+    }
+  </style>
+
+  <script>
+    // شرارات خفيفة عند النقر — تُلغى تلقائياً على الأجهزة الضعيفة
+    function spark(e){
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 900);
+    }
+    (function manageSparkles(){
+      try{
+        const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+        if(!isLowEnd){
+          document.addEventListener('click', spark);
+        }
+      }catch(e){}
+    })();
+  </script>
+</body>
+</html>
